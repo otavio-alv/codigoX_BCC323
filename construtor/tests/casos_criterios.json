@@ -1,0 +1,186 @@
+{
+  "casos": [
+    {
+      "nome": "componente existente",
+      "criterios": [
+        {"regra": "existe", "componente": "botao", "dica": "Botão ausente"}
+      ],
+      "tela": {
+        "componentes": [
+          {"id": "b1", "tipo": "botao", "props": {"texto": "Enviar"}}
+        ]
+      },
+      "esperado": []
+    },
+    {
+      "nome": "texto ignora maiusculas e espacos",
+      "criterios": [
+        {
+          "regra": "existe",
+          "componente": "rotulo",
+          "props": {"texto": "Olá mundo"},
+          "dica": "Texto incorreto"
+        }
+      ],
+      "tela": {
+        "componentes": [
+          {"id": "r1", "tipo": "rotulo", "props": {"texto": "  OLÁ   MUNDO  "}}
+        ]
+      },
+      "esperado": []
+    },
+    {
+      "nome": "propriedade padrão",
+      "criterios": [
+        {
+          "regra": "existe",
+          "componente": "botao",
+          "props": {"texto": "Botão"},
+          "dica": "Botão incorreto"
+        }
+      ],
+      "tela": {
+        "componentes": [
+          {"id": "b1", "tipo": "botao", "props": {}}
+        ]
+      },
+      "esperado": []
+    },
+    {
+      "nome": "criterio existe não atendido",
+      "criterios": [
+        {"regra": "existe", "componente": "imagem", "dica": "Adicione uma imagem"}
+      ],
+      "tela": {"componentes": []},
+      "esperado": ["Adicione uma imagem"]
+    },
+    {
+      "nome": "valor preenchido",
+      "criterios": [
+        {
+          "regra": "existe",
+          "componente": "rotulo",
+          "props": {"texto": "*"},
+          "dica": "Preencha o texto"
+        }
+      ],
+      "tela": {
+        "componentes": [
+          {"id": "r1", "tipo": "rotulo", "props": {"texto": "Conteúdo"}}
+        ]
+      },
+      "esperado": []
+    },
+    {
+      "nome": "propriedade alterada",
+      "criterios": [
+        {
+          "regra": "alterado",
+          "componente": "botao",
+          "props": ["texto"],
+          "dica": "Personalize o botão"
+        }
+      ],
+      "tela": {
+        "componentes": [
+          {"id": "b1", "tipo": "botao", "props": {"texto": "Continuar"}}
+        ]
+      },
+      "esperado": []
+    },
+    {
+      "nome": "propriedade não alterada",
+      "criterios": [
+        {
+          "regra": "alterado",
+          "componente": "botao",
+          "props": ["texto"],
+          "dica": "Personalize o botão"
+        }
+      ],
+      "tela": {
+        "componentes": [
+          {"id": "b1", "tipo": "botao", "props": {}}
+        ]
+      },
+      "esperado": ["Personalize o botão"]
+    },
+    {
+      "nome": "quantidade mínima de filhos",
+      "criterios": [
+        {
+          "regra": "minimo_filhos",
+          "componente": "arranjo_horizontal",
+          "n": 2,
+          "dica": "Adicione dois componentes"
+        }
+      ],
+      "tela": {
+        "componentes": [
+          {
+            "id": "a1",
+            "tipo": "arranjo_horizontal",
+            "filhos": [
+              {"id": "r1", "tipo": "rotulo", "props": {}},
+              {"id": "b1", "tipo": "botao", "props": {}}
+            ]
+          }
+        ]
+      },
+      "esperado": []
+    },
+    {
+      "nome": "filhos insuficientes",
+      "criterios": [
+        {
+          "regra": "minimo_filhos",
+          "componente": "arranjo_vertical",
+          "n": 2,
+          "dica": "Adicione dois componentes"
+        }
+      ],
+      "tela": {
+        "componentes": [
+          {
+            "id": "a1",
+            "tipo": "arranjo_vertical",
+            "filhos": [
+              {"id": "r1", "tipo": "rotulo", "props": {}}
+            ]
+          }
+        ]
+      },
+      "esperado": ["Adicione dois componentes"]
+    },
+    {
+      "nome": "componente dentro de arranjo",
+      "criterios": [
+        {
+          "regra": "existe",
+          "componente": "imagem",
+          "dica": "Adicione uma imagem"
+        }
+      ],
+      "tela": {
+        "componentes": [
+          {
+            "id": "a1",
+            "tipo": "arranjo_horizontal",
+            "filhos": [
+              {"id": "i1", "tipo": "imagem", "props": {}}
+            ]
+          }
+        ]
+      },
+      "esperado": []
+    },
+    {
+      "nome": "regra desconhecida",
+      "criterios": [
+        {"regra": "desconhecida", "componente": "botao", "dica": "Regra inválida"}
+      ],
+      "tela": {"componentes": []},
+      "esperado": ["Regra inválida"]
+    }
+  ]
+}

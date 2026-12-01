@@ -55,3 +55,5 @@ jobs:
 
       - name: Rodar os testes
         run: python manage.py test
+      - name: Rodar testes JavaScript
+        run: node static/js/construtor/criterios.test.js

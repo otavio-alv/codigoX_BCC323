@@ -1,5 +1,7 @@
 from django import forms
 
+from gestao.models import Turma
+
 from . import services
 from .models import Candidatura
 
@@ -63,3 +65,32 @@ class ConsultaProtocoloForm(forms.Form):
 
     def clean_protocolo(self):
         return self.cleaned_data["protocolo"].strip().upper()
+
+
+class AvaliacaoForm(forms.ModelForm):
+    class Meta:
+        model = Candidatura
+        fields = ["status", "observacao"]
+        widgets = {
+            "status": forms.Select(attrs={"class": "campo"}),
+            "observacao": forms.Textarea(attrs={"class": "campo", "rows": 3}),
+        }
+        help_texts = {"observacao": "Só as mentoras veem a observação."}
+
+
+class CriarContaForm(forms.Form):
+    email = forms.EmailField(
+        label="E-mail da aluna",
+        widget=forms.EmailInput(attrs={"class": "campo", "autocomplete": "off"}),
+    )
+    turma = forms.ModelChoiceField(
+        label="Turma",
+        queryset=Turma.objects.none(),
+        empty_label="Escolha a turma",
+        widget=forms.Select(attrs={"class": "campo"}),
+    )
+
+    def __init__(self, *args, mentora=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        if mentora is not None:
+            self.fields["turma"].queryset = Turma.objects.da_mentora(mentora).ativas()

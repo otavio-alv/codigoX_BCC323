@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block titulo %}Minhas turmas{% endblock %}
+
+{% block conteudo %}
+<div class="pagina space-y-8">
+  <header>
+    <h1>Olá, {{ user.primeiro_nome }}!</h1>
+    <p class="mt-1 text-lg">Escolha uma turma para ver o progresso das alunas.</p>
+  </header>
+
+  <section aria-labelledby="titulo-turmas" class="space-y-4">
+    <h2 id="titulo-turmas">Suas turmas</h2>
+    {% if turmas %}
+      <ul class="grid gap-4 md:grid-cols-2">
+        {% for turma in turmas %}
+          <li>
+            <a href="{% url 'gestao:turma' turma.pk %}" class="card block transition-transform hover:-translate-y-1">
+              <div class="flex items-start gap-3">
+                <span class="rounded-cartilha border-2 border-codigo-texto bg-codigo-amarelo p-2">{% include "components/icone.html" with nome="turma" classe="h-6 w-6" %}</span>
+                <div class="min-w-0 flex-1">
+                  <span class="selo mb-2">{{ turma.ano }}</span>
+                  <h3 class="break-words">{{ turma.nome }}</h3>
+                  <p class="mt-1 text-gray-700">{{ turma.get_etapa_display }} · {{ turma.total_alunas }} aluna{{ turma.total_alunas|pluralize }}</p>
+                </div>
+              </div>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="card">Você ainda não está em nenhuma turma. Peça para a administração da plataforma te vincular a uma.</p>
+    {% endif %}
+  </section>
+
+  <section aria-labelledby="titulo-candidaturas" class="space-y-4">
+    <h2 id="titulo-candidaturas">Inscrições</h2>
+    {% url 'inscricoes:lista_mentora' as url_candidaturas %}
+    {% include "components/card.html" with titulo="Avaliar candidaturas" texto="Veja quem se inscreveu, aprove e crie a conta das novas alunas." href=url_candidaturas icone="documento" %}
+  </section>
+</div>
+{% endblock %}

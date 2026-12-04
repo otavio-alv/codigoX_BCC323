@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block titulo %}Candidaturas{% endblock %}
+
+{% block conteudo %}
+<div class="pagina space-y-6">
+  <header>
+    <h1>Candidaturas</h1>
+    <p class="mt-1 text-lg">Avalie as inscrições e crie a conta de quem for aprovada.</p>
+  </header>
+
+  <form method="get" class="card grid gap-4 md:grid-cols-[1fr_1fr_2fr_auto] md:items-end" role="search" aria-label="Filtrar candidaturas">
+    <div>
+      <label for="filtro-status" class="rotulo">Status</label>
+      <select id="filtro-status" name="status" class="campo">
+        <option value="">Todos</option>
+        {% for valor, nome in status_opcoes %}
+          <option value="{{ valor }}" {% if filtros.status == valor %}selected{% endif %}>{{ nome }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label for="filtro-cidade" class="rotulo">Cidade</label>
+      <select id="filtro-cidade" name="cidade" class="campo">
+        <option value="">Todas</option>
+        {% for cidade in cidades %}
+          <option value="{{ cidade }}" {% if filtros.cidade == cidade %}selected{% endif %}>{{ cidade }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label for="filtro-busca" class="rotulo">Nome ou protocolo</label>
+      <input id="filtro-busca" type="search" name="busca" value="{{ filtros.busca }}" class="campo">
+    </div>
+    <div class="flex gap-2">
+      {% include "components/botao.html" with texto="Filtrar" tipo="submit" icone="busca" %}
+      <a href="{% url 'inscricoes:lista_mentora' %}" class="btn btn-secundario">Limpar</a>
+    </div>
+  </form>
+
+  <section aria-labelledby="titulo-resultado" class="space-y-3">
+    <h2 id="titulo-resultado" class="text-xl">{{ candidaturas|length }} candidatura{{ candidaturas|length|pluralize }}</h2>
+    {% if candidaturas %}
+      <ul class="space-y-3">
+        {% for c in candidaturas %}
+          <li>
+            <a href="{% url 'inscricoes:detalhe_mentora' c.pk %}" class="card flex flex-col gap-2 p-4 transition-transform hover:-translate-y-0.5 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p class="font-titulo text-xl font-extrabold">{{ c.nome }}</p>
+                <p class="text-sm text-gray-700">
+                  {{ c.idade }} anos{% if c.menor_de_idade %} (menor){% endif %} · {{ c.cidade }} · enviada em {{ c.criado_em|date:"d/m/Y" }} · protocolo {{ c.protocolo }}
+                </p>
+              </div>
+              <span class="selo self-start sm:self-auto
+                {% if c.status == 'aprovada' %}bg-emerald-100{% elif c.status == 'recusada' %}bg-gray-200{% else %}bg-codigo-amarelo{% endif %}">
+                {{ c.get_status_display }}{% if c.conta_id %} · com conta{% endif %}
+              </span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="card">Nenhuma candidatura encontrada com esses filtros.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

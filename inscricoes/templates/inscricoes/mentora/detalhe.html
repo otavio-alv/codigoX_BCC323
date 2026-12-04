@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block titulo %}Candidatura de {{ candidatura.nome }}{% endblock %}
+
+{% block conteudo %}
+<div class="pagina max-w-4xl space-y-6">
+  <a href="{% url 'inscricoes:lista_mentora' %}" class="link inline-flex min-h-[44px] items-center gap-2">
+    {% include "components/icone.html" with nome="voltar" classe="h-5 w-5" %}
+    Voltar para as candidaturas
+  </a>
+
+  <header class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <p class="selo mb-2">Protocolo {{ candidatura.protocolo }}</p>
+      <h1>{{ candidatura.nome }}</h1>
+    </div>
+    <p class="selo self-start px-4 py-1.5 text-base sm:self-auto
+      {% if candidatura.status == 'aprovada' %}bg-emerald-100{% elif candidatura.status == 'recusada' %}bg-gray-200{% else %}bg-codigo-amarelo{% endif %}">
+      {{ candidatura.get_status_display }}
+    </p>
+  </header>
+
+  <section aria-labelledby="titulo-dados" class="card space-y-4">
+    <h2 id="titulo-dados">Dados da candidata</h2>
+    <dl class="grid gap-x-6 gap-y-3 sm:grid-cols-2">
+      <div><dt class="font-semibold">Idade</dt><dd>{{ candidatura.idade }} anos</dd></div>
+      <div><dt class="font-semibold">Cidade</dt><dd>{{ candidatura.cidade }}</dd></div>
+      <div><dt class="font-semibold">Escola</dt><dd>{{ candidatura.escola }}</dd></div>
+      <div><dt class="font-semibold">Enviada em</dt><dd>{{ candidatura.criado_em|date:"d/m/Y H:i" }}</dd></div>
+      {% if candidatura.link_video %}
+        <div class="sm:col-span-2">
+          <dt class="font-semibold">Vídeo</dt>
+          <dd><a href="{{ candidatura.link_video }}" class="link break-all" target="_blank" rel="noopener noreferrer">{{ candidatura.link_video }} <span class="sr-only">(abre em outra aba)</span></a></dd>
+        </div>
+      {% endif %}
+    </dl>
+    <div>
+      <h3 class="mb-1">Carta</h3>
+      <div class="rounded-cartilha border-2 border-codigo-texto bg-codigo-fundo p-4">{{ candidatura.carta|linebreaks }}</div>
+    </div>
+  </section>
+
+  {% if candidatura.menor_de_idade %}
+    <section aria-labelledby="titulo-responsavel" class="card space-y-3">
+      <h2 id="titulo-responsavel">Pessoa responsável</h2>
+      <dl class="grid gap-x-6 gap-y-3 sm:grid-cols-2">
+        <div><dt class="font-semibold">Nome</dt><dd>{{ candidatura.nome_responsavel|default:"não informado" }}</dd></div>
+        <div><dt class="font-semibold">Contato</dt><dd>{{ candidatura.contato_responsavel|default:"não informado" }}</dd></div>
+        <div class="sm:col-span-2">
+          <dt class="font-semibold">Consentimento</dt>
+          <dd class="flex items-center gap-2">
+            {% if candidatura.consentimento %}
+              {% include "components/icone.html" with nome="check" classe="h-5 w-5" %} Autorizou a inscrição
+            {% else %}
+              {% include "components/icone.html" with nome="alerta" classe="h-5 w-5" %} Sem autorização
+            {% endif %}
+          </dd>
+        </div>
+      </dl>
+    </section>
+  {% endif %}
+
+  <section aria-labelledby="titulo-avaliacao" class="card space-y-4">
+    <h2 id="titulo-avaliacao">Avaliação</h2>
+    {% if candidatura.avaliada_por %}
+      <p class="text-sm text-gray-700">Última avaliação por {{ candidatura.avaliada_por.get_full_name|default:candidatura.avaliada_por.email }}.</p>
+    {% endif %}
+    <form method="post" class="space-y-4">
+      {% csrf_token %}
+      <input type="hidden" name="acao" value="avaliar">
+      {% include "inscricoes/_campo.html" with campo=form_avaliacao.status %}
+      {% include "inscricoes/_campo.html" with campo=form_avaliacao.observacao %}
+      {% include "components/botao.html" with texto="Salvar avaliação" tipo="submit" icone="check" %}
+    </form>
+  </section>
+
+  <section aria-labelledby="titulo-conta" class="card space-y-4">
+    <h2 id="titulo-conta">Conta da aluna</h2>
+    {% if candidatura.conta %}
+      <p class="flex items-center gap-2 font-semibold">
+        {% include "components/icone.html" with nome="check" classe="h-5 w-5" %}
+        Conta criada com o e-mail {{ candidatura.conta.email }}.
+      </p>
+    {% elif pode_criar_conta %}
+      <p>A senha inicial é gerada pela plataforma e aparece uma vez só, no topo da página. Anote antes de sair.</p>
+      <form method="post" class="space-y-4">
+        {% csrf_token %}
+        <input type="hidden" name="acao" value="criar_conta">
+        <div class="grid gap-4 sm:grid-cols-2">
+          {% include "inscricoes/_campo.html" with campo=form_conta.email %}
+          {% include "inscricoes/_campo.html" with campo=form_conta.turma %}
+        </div>
+        {% include "components/botao.html" with texto="Criar conta" tipo="submit" variante="destaque" icone="usuaria" %}
+      </form>
+    {% else %}
+      <p>A conta só pode ser criada depois que a candidatura for aprovada.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

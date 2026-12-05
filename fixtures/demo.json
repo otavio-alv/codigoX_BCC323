@@ -1,0 +1,1153 @@
+[
+  {
+    "model": "contas.usuaria",
+    "pk": 108,
+    "fields": {
+      "email": "mentora2@exemplo.org",
+      "first_name": "Renata",
+      "last_name": "Alves",
+      "perfil": "mentora",
+      "password": "pbkdf2_sha256$1000000$cSObsk3mZKrdCrkx2fvCnX$EwnLM51tZqZ+QnRUONb1l39uQJ1hwVRtYzUQg1oCN48=",
+      "is_active": true,
+      "date_joined": "2026-10-05T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "contas.usuaria",
+    "pk": 109,
+    "fields": {
+      "email": "aluna7@exemplo.org",
+      "first_name": "Gabriela",
+      "last_name": "Pinto",
+      "perfil": "aluna",
+      "password": "pbkdf2_sha256$1000000$cSObsk3mZKrdCrkx2fvCnX$EwnLM51tZqZ+QnRUONb1l39uQJ1hwVRtYzUQg1oCN48=",
+      "is_active": true,
+      "date_joined": "2026-10-25T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "contas.usuaria",
+    "pk": 110,
+    "fields": {
+      "email": "aluna8@exemplo.org",
+      "first_name": "Helena",
+      "last_name": "Costa",
+      "perfil": "aluna",
+      "password": "pbkdf2_sha256$1000000$cSObsk3mZKrdCrkx2fvCnX$EwnLM51tZqZ+QnRUONb1l39uQJ1hwVRtYzUQg1oCN48=",
+      "is_active": true,
+      "date_joined": "2026-10-25T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "contas.usuaria",
+    "pk": 111,
+    "fields": {
+      "email": "aluna9@exemplo.org",
+      "first_name": "Isadora",
+      "last_name": "Lima",
+      "perfil": "aluna",
+      "password": "pbkdf2_sha256$1000000$cSObsk3mZKrdCrkx2fvCnX$EwnLM51tZqZ+QnRUONb1l39uQJ1hwVRtYzUQg1oCN48=",
+      "is_active": true,
+      "date_joined": "2026-10-25T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "gestao.turma",
+    "pk": 102,
+    "fields": {
+      "nome": "Turma Maratona",
+      "etapa": "maratona",
+      "ano": 2026,
+      "arquivada": false
+    }
+  },
+  {
+    "model": "gestao.turmausuaria",
+    "pk": 111,
+    "fields": {
+      "turma": 102,
+      "usuaria": 108,
+      "papel": "mentora"
+    }
+  },
+  {
+    "model": "gestao.turmausuaria",
+    "pk": 112,
+    "fields": {
+      "turma": 102,
+      "usuaria": 109,
+      "papel": "aluna"
+    }
+  },
+  {
+    "model": "gestao.turmausuaria",
+    "pk": 113,
+    "fields": {
+      "turma": 102,
+      "usuaria": 110,
+      "papel": "aluna"
+    }
+  },
+  {
+    "model": "gestao.turmausuaria",
+    "pk": 114,
+    "fields": {
+      "turma": 102,
+      "usuaria": 111,
+      "papel": "aluna"
+    }
+  },
+  {
+    "model": "trilha.progresso",
+    "pk": 201,
+    "fields": {
+      "aluna": 102,
+      "desafio": 1,
+      "simulador": null,
+      "concluido_em": "2026-11-19T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 201,
+    "fields": {
+      "aluna": 102,
+      "mentora": null,
+      "valor": 10,
+      "motivo": "Desafio concluído: Colocar a senha",
+      "origem": "desafio",
+      "criado_em": "2026-11-19T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.progresso",
+    "pk": 202,
+    "fields": {
+      "aluna": 102,
+      "desafio": 2,
+      "simulador": null,
+      "concluido_em": "2026-11-20T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 202,
+    "fields": {
+      "aluna": 102,
+      "mentora": null,
+      "valor": 10,
+      "motivo": "Desafio concluído: Abrir o Google Chrome e fazer login",
+      "origem": "desafio",
+      "criado_em": "2026-11-20T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.progresso",
+    "pk": 203,
+    "fields": {
+      "aluna": 102,
+      "desafio": 3,
+      "simulador": null,
+      "concluido_em": "2026-11-21T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 203,
+    "fields": {
+      "aluna": 102,
+      "mentora": null,
+      "valor": 10,
+      "motivo": "Desafio concluído: Abrir o Google Sala de Aula e participar de uma turma",
+      "origem": "desafio",
+      "criado_em": "2026-11-21T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.progresso",
+    "pk": 204,
+    "fields": {
+      "aluna": 102,
+      "desafio": 4,
+      "simulador": null,
+      "concluido_em": "2026-11-22T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 204,
+    "fields": {
+      "aluna": 102,
+      "mentora": null,
+      "valor": 10,
+      "motivo": "Desafio concluído: Fazer um comentário no slide da Pré-Trilha",
+      "origem": "desafio",
+      "criado_em": "2026-11-22T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.progresso",
+    "pk": 205,
+    "fields": {
+      "aluna": 102,
+      "desafio": 5,
+      "simulador": null,
+      "concluido_em": "2026-11-23T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 205,
+    "fields": {
+      "aluna": 102,
+      "mentora": null,
+      "valor": 10,
+      "motivo": "Desafio concluído: Pesquisar no Google",
+      "origem": "desafio",
+      "criado_em": "2026-11-23T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.progresso",
+    "pk": 206,
+    "fields": {
+      "aluna": 102,
+      "desafio": 6,
+      "simulador": null,
+      "concluido_em": "2026-11-24T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 206,
+    "fields": {
+      "aluna": 102,
+      "mentora": null,
+      "valor": 10,
+      "motivo": "Desafio concluído: Abrir o Google Agenda",
+      "origem": "desafio",
+      "criado_em": "2026-11-24T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.progresso",
+    "pk": 207,
+    "fields": {
+      "aluna": 102,
+      "desafio": 7,
+      "simulador": null,
+      "concluido_em": "2026-11-25T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 207,
+    "fields": {
+      "aluna": 102,
+      "mentora": null,
+      "valor": 10,
+      "motivo": "Desafio concluído: Abrir o evento da Pré-Trilha e o link do Meet",
+      "origem": "desafio",
+      "criado_em": "2026-11-25T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.progresso",
+    "pk": 208,
+    "fields": {
+      "aluna": 102,
+      "desafio": 8,
+      "simulador": null,
+      "concluido_em": "2026-11-26T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 208,
+    "fields": {
+      "aluna": 102,
+      "mentora": null,
+      "valor": 10,
+      "motivo": "Desafio concluído: Habilitar câmera, microfone e áudio e participar da chamada",
+      "origem": "desafio",
+      "criado_em": "2026-11-26T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.progresso",
+    "pk": 209,
+    "fields": {
+      "aluna": 102,
+      "desafio": 9,
+      "simulador": null,
+      "concluido_em": "2026-11-27T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 209,
+    "fields": {
+      "aluna": 102,
+      "mentora": null,
+      "valor": 10,
+      "motivo": "Desafio concluído: Levantar a mão e mandar mensagem no chat da chamada",
+      "origem": "desafio",
+      "criado_em": "2026-11-27T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.progresso",
+    "pk": 210,
+    "fields": {
+      "aluna": 102,
+      "desafio": 10,
+      "simulador": null,
+      "concluido_em": "2026-11-28T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 210,
+    "fields": {
+      "aluna": 102,
+      "mentora": null,
+      "valor": 10,
+      "motivo": "Desafio concluído: Entrar na salinha do grupo e voltar para a sala principal",
+      "origem": "desafio",
+      "criado_em": "2026-11-28T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.progresso",
+    "pk": 211,
+    "fields": {
+      "aluna": 102,
+      "desafio": 11,
+      "simulador": null,
+      "concluido_em": "2026-11-29T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 211,
+    "fields": {
+      "aluna": 102,
+      "mentora": null,
+      "valor": 10,
+      "motivo": "Desafio concluído: Copiar e colar um texto",
+      "origem": "desafio",
+      "criado_em": "2026-11-29T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.progresso",
+    "pk": 212,
+    "fields": {
+      "aluna": 102,
+      "desafio": 12,
+      "simulador": null,
+      "concluido_em": "2026-11-30T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 212,
+    "fields": {
+      "aluna": 102,
+      "mentora": null,
+      "valor": 10,
+      "motivo": "Desafio concluído: Traduzir um texto ou uma página",
+      "origem": "desafio",
+      "criado_em": "2026-11-30T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.progresso",
+    "pk": 213,
+    "fields": {
+      "aluna": 102,
+      "desafio": 13,
+      "simulador": null,
+      "concluido_em": "2026-12-01T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 213,
+    "fields": {
+      "aluna": 102,
+      "mentora": null,
+      "valor": 10,
+      "motivo": "Desafio concluído: Desligar o notebook",
+      "origem": "desafio",
+      "criado_em": "2026-12-01T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.progresso",
+    "pk": 214,
+    "fields": {
+      "aluna": 102,
+      "desafio": 14,
+      "simulador": null,
+      "concluido_em": "2026-12-02T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 214,
+    "fields": {
+      "aluna": 102,
+      "mentora": null,
+      "valor": 10,
+      "motivo": "Desafio concluído: Seu nome na tela",
+      "origem": "desafio",
+      "criado_em": "2026-12-02T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.progresso",
+    "pk": 215,
+    "fields": {
+      "aluna": 102,
+      "desafio": 15,
+      "simulador": null,
+      "concluido_em": "2026-12-03T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 215,
+    "fields": {
+      "aluna": 102,
+      "mentora": null,
+      "valor": 10,
+      "motivo": "Desafio concluído: Primeiro botão",
+      "origem": "desafio",
+      "criado_em": "2026-12-03T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.progresso",
+    "pk": 216,
+    "fields": {
+      "aluna": 102,
+      "desafio": null,
+      "simulador": 1,
+      "concluido_em": "2026-12-04T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 216,
+    "fields": {
+      "aluna": 102,
+      "mentora": null,
+      "valor": 5,
+      "motivo": "Simulador concluído: Treino de atalhos do teclado",
+      "origem": "simulador",
+      "criado_em": "2026-12-04T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.progresso",
+    "pk": 217,
+    "fields": {
+      "aluna": 103,
+      "desafio": 1,
+      "simulador": null,
+      "concluido_em": "2026-11-28T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 217,
+    "fields": {
+      "aluna": 103,
+      "mentora": null,
+      "valor": 10,
+      "motivo": "Desafio concluído: Colocar a senha",
+      "origem": "desafio",
+      "criado_em": "2026-11-28T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.progresso",
+    "pk": 218,
+    "fields": {
+      "aluna": 103,
+      "desafio": 2,
+      "simulador": null,
+      "concluido_em": "2026-11-29T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 218,
+    "fields": {
+      "aluna": 103,
+      "mentora": null,
+      "valor": 10,
+      "motivo": "Desafio concluído: Abrir o Google Chrome e fazer login",
+      "origem": "desafio",
+      "criado_em": "2026-11-29T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.progresso",
+    "pk": 219,
+    "fields": {
+      "aluna": 103,
+      "desafio": 3,
+      "simulador": null,
+      "concluido_em": "2026-11-30T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 219,
+    "fields": {
+      "aluna": 103,
+      "mentora": null,
+      "valor": 10,
+      "motivo": "Desafio concluído: Abrir o Google Sala de Aula e participar de uma turma",
+      "origem": "desafio",
+      "criado_em": "2026-11-30T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.progresso",
+    "pk": 220,
+    "fields": {
+      "aluna": 103,
+      "desafio": 4,
+      "simulador": null,
+      "concluido_em": "2026-12-01T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 220,
+    "fields": {
+      "aluna": 103,
+      "mentora": null,
+      "valor": 10,
+      "motivo": "Desafio concluído: Fazer um comentário no slide da Pré-Trilha",
+      "origem": "desafio",
+      "criado_em": "2026-12-01T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.progresso",
+    "pk": 221,
+    "fields": {
+      "aluna": 103,
+      "desafio": 5,
+      "simulador": null,
+      "concluido_em": "2026-12-02T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 221,
+    "fields": {
+      "aluna": 103,
+      "mentora": null,
+      "valor": 10,
+      "motivo": "Desafio concluído: Pesquisar no Google",
+      "origem": "desafio",
+      "criado_em": "2026-12-02T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.progresso",
+    "pk": 222,
+    "fields": {
+      "aluna": 103,
+      "desafio": 6,
+      "simulador": null,
+      "concluido_em": "2026-12-03T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 222,
+    "fields": {
+      "aluna": 103,
+      "mentora": null,
+      "valor": 10,
+      "motivo": "Desafio concluído: Abrir o Google Agenda",
+      "origem": "desafio",
+      "criado_em": "2026-12-03T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.progresso",
+    "pk": 223,
+    "fields": {
+      "aluna": 104,
+      "desafio": 1,
+      "simulador": null,
+      "concluido_em": "2026-11-29T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 223,
+    "fields": {
+      "aluna": 104,
+      "mentora": null,
+      "valor": 10,
+      "motivo": "Desafio concluído: Colocar a senha",
+      "origem": "desafio",
+      "criado_em": "2026-11-29T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.progresso",
+    "pk": 224,
+    "fields": {
+      "aluna": 104,
+      "desafio": 2,
+      "simulador": null,
+      "concluido_em": "2026-11-30T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 224,
+    "fields": {
+      "aluna": 104,
+      "mentora": null,
+      "valor": 10,
+      "motivo": "Desafio concluído: Abrir o Google Chrome e fazer login",
+      "origem": "desafio",
+      "criado_em": "2026-11-30T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.progresso",
+    "pk": 225,
+    "fields": {
+      "aluna": 104,
+      "desafio": 3,
+      "simulador": null,
+      "concluido_em": "2026-12-01T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 225,
+    "fields": {
+      "aluna": 104,
+      "mentora": null,
+      "valor": 10,
+      "motivo": "Desafio concluído: Abrir o Google Sala de Aula e participar de uma turma",
+      "origem": "desafio",
+      "criado_em": "2026-12-01T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.progresso",
+    "pk": 226,
+    "fields": {
+      "aluna": 104,
+      "desafio": null,
+      "simulador": 2,
+      "concluido_em": "2026-12-02T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 226,
+    "fields": {
+      "aluna": 104,
+      "mentora": null,
+      "valor": 5,
+      "motivo": "Simulador concluído: Quiz dos componentes do computador",
+      "origem": "simulador",
+      "criado_em": "2026-12-02T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.progresso",
+    "pk": 227,
+    "fields": {
+      "aluna": 105,
+      "desafio": 1,
+      "simulador": null,
+      "concluido_em": "2026-11-21T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 227,
+    "fields": {
+      "aluna": 105,
+      "mentora": null,
+      "valor": 10,
+      "motivo": "Desafio concluído: Colocar a senha",
+      "origem": "desafio",
+      "criado_em": "2026-11-21T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.progresso",
+    "pk": 228,
+    "fields": {
+      "aluna": 105,
+      "desafio": 2,
+      "simulador": null,
+      "concluido_em": "2026-11-22T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 228,
+    "fields": {
+      "aluna": 105,
+      "mentora": null,
+      "valor": 10,
+      "motivo": "Desafio concluído: Abrir o Google Chrome e fazer login",
+      "origem": "desafio",
+      "criado_em": "2026-11-22T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.progresso",
+    "pk": 229,
+    "fields": {
+      "aluna": 107,
+      "desafio": 1,
+      "simulador": null,
+      "concluido_em": "2026-11-23T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 229,
+    "fields": {
+      "aluna": 107,
+      "mentora": null,
+      "valor": 10,
+      "motivo": "Desafio concluído: Colocar a senha",
+      "origem": "desafio",
+      "criado_em": "2026-11-23T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.progresso",
+    "pk": 230,
+    "fields": {
+      "aluna": 107,
+      "desafio": 2,
+      "simulador": null,
+      "concluido_em": "2026-11-24T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 230,
+    "fields": {
+      "aluna": 107,
+      "mentora": null,
+      "valor": 10,
+      "motivo": "Desafio concluído: Abrir o Google Chrome e fazer login",
+      "origem": "desafio",
+      "criado_em": "2026-11-24T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.progresso",
+    "pk": 231,
+    "fields": {
+      "aluna": 107,
+      "desafio": 3,
+      "simulador": null,
+      "concluido_em": "2026-11-25T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 231,
+    "fields": {
+      "aluna": 107,
+      "mentora": null,
+      "valor": 10,
+      "motivo": "Desafio concluído: Abrir o Google Sala de Aula e participar de uma turma",
+      "origem": "desafio",
+      "criado_em": "2026-11-25T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.progresso",
+    "pk": 232,
+    "fields": {
+      "aluna": 107,
+      "desafio": 4,
+      "simulador": null,
+      "concluido_em": "2026-11-26T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 232,
+    "fields": {
+      "aluna": 107,
+      "mentora": null,
+      "valor": 10,
+      "motivo": "Desafio concluído: Fazer um comentário no slide da Pré-Trilha",
+      "origem": "desafio",
+      "criado_em": "2026-11-26T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.progresso",
+    "pk": 233,
+    "fields": {
+      "aluna": 107,
+      "desafio": 5,
+      "simulador": null,
+      "concluido_em": "2026-11-27T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 233,
+    "fields": {
+      "aluna": 107,
+      "mentora": null,
+      "valor": 10,
+      "motivo": "Desafio concluído: Pesquisar no Google",
+      "origem": "desafio",
+      "criado_em": "2026-11-27T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.progresso",
+    "pk": 234,
+    "fields": {
+      "aluna": 107,
+      "desafio": 6,
+      "simulador": null,
+      "concluido_em": "2026-11-28T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 234,
+    "fields": {
+      "aluna": 107,
+      "mentora": null,
+      "valor": 10,
+      "motivo": "Desafio concluído: Abrir o Google Agenda",
+      "origem": "desafio",
+      "criado_em": "2026-11-28T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.progresso",
+    "pk": 235,
+    "fields": {
+      "aluna": 107,
+      "desafio": 7,
+      "simulador": null,
+      "concluido_em": "2026-11-29T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 235,
+    "fields": {
+      "aluna": 107,
+      "mentora": null,
+      "valor": 10,
+      "motivo": "Desafio concluído: Abrir o evento da Pré-Trilha e o link do Meet",
+      "origem": "desafio",
+      "criado_em": "2026-11-29T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.progresso",
+    "pk": 236,
+    "fields": {
+      "aluna": 107,
+      "desafio": 8,
+      "simulador": null,
+      "concluido_em": "2026-11-30T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 236,
+    "fields": {
+      "aluna": 107,
+      "mentora": null,
+      "valor": 10,
+      "motivo": "Desafio concluído: Habilitar câmera, microfone e áudio e participar da chamada",
+      "origem": "desafio",
+      "criado_em": "2026-11-30T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.progresso",
+    "pk": 237,
+    "fields": {
+      "aluna": 107,
+      "desafio": 9,
+      "simulador": null,
+      "concluido_em": "2026-12-01T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 237,
+    "fields": {
+      "aluna": 107,
+      "mentora": null,
+      "valor": 10,
+      "motivo": "Desafio concluído: Levantar a mão e mandar mensagem no chat da chamada",
+      "origem": "desafio",
+      "criado_em": "2026-12-01T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.progresso",
+    "pk": 238,
+    "fields": {
+      "aluna": 109,
+      "desafio": 1,
+      "simulador": null,
+      "concluido_em": "2026-11-30T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 238,
+    "fields": {
+      "aluna": 109,
+      "mentora": null,
+      "valor": 10,
+      "motivo": "Desafio concluído: Colocar a senha",
+      "origem": "desafio",
+      "criado_em": "2026-11-30T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.progresso",
+    "pk": 239,
+    "fields": {
+      "aluna": 109,
+      "desafio": 2,
+      "simulador": null,
+      "concluido_em": "2026-12-01T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 239,
+    "fields": {
+      "aluna": 109,
+      "mentora": null,
+      "valor": 10,
+      "motivo": "Desafio concluído: Abrir o Google Chrome e fazer login",
+      "origem": "desafio",
+      "criado_em": "2026-12-01T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.progresso",
+    "pk": 240,
+    "fields": {
+      "aluna": 109,
+      "desafio": 3,
+      "simulador": null,
+      "concluido_em": "2026-12-02T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 240,
+    "fields": {
+      "aluna": 109,
+      "mentora": null,
+      "valor": 10,
+      "motivo": "Desafio concluído: Abrir o Google Sala de Aula e participar de uma turma",
+      "origem": "desafio",
+      "criado_em": "2026-12-02T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.progresso",
+    "pk": 241,
+    "fields": {
+      "aluna": 109,
+      "desafio": 4,
+      "simulador": null,
+      "concluido_em": "2026-12-03T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 241,
+    "fields": {
+      "aluna": 109,
+      "mentora": null,
+      "valor": 10,
+      "motivo": "Desafio concluído: Fazer um comentário no slide da Pré-Trilha",
+      "origem": "desafio",
+      "criado_em": "2026-12-03T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.progresso",
+    "pk": 242,
+    "fields": {
+      "aluna": 110,
+      "desafio": 1,
+      "simulador": null,
+      "concluido_em": "2026-11-25T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 242,
+    "fields": {
+      "aluna": 110,
+      "mentora": null,
+      "valor": 10,
+      "motivo": "Desafio concluído: Colocar a senha",
+      "origem": "desafio",
+      "criado_em": "2026-11-25T15:00:00-03:00"
+    }
+  },
+  {
+    "model": "trilha.pontuacao",
+    "pk": 243,
+    "fields": {
+      "aluna": 103,
+      "mentora": 101,
+      "valor": 5,
+      "motivo": "Ajudou uma colega a entrar na chamada",
+      "origem": "mentora",
+      "criado_em": "2026-12-03T18:00:00-03:00"
+    }
+  },
+  {
+    "model": "inscricoes.candidatura",
+    "pk": 201,
+    "fields": {
+      "protocolo": "JK7M2Q9P",
+      "nome": "Larissa Oliveira",
+      "idade": 15,
+      "escola": "Escola Estadual Dom Silvério",
+      "cidade": "Mariana",
+      "carta": "Gosto de mexer no celular da minha mãe e quero aprender a fazer aplicativos.",
+      "link_video": "",
+      "nome_responsavel": "Patrícia Oliveira",
+      "contato_responsavel": "(31) 98888-1111",
+      "consentimento": true,
+      "status": "pendente",
+      "observacao": "",
+      "avaliada_por": null,
+      "conta": null,
+      "criado_em": "2026-11-29T10:00:00-03:00"
+    }
+  },
+  {
+    "model": "inscricoes.candidatura",
+    "pk": 202,
+    "fields": {
+      "protocolo": "R4T8W2XZ",
+      "nome": "Marina Duarte",
+      "idade": 19,
+      "escola": "Instituto Federal de Minas Gerais",
+      "cidade": "Ouro Preto",
+      "carta": "Quero entrar na área de tecnologia e ajudar outras meninas.",
+      "link_video": "",
+      "nome_responsavel": "",
+      "contato_responsavel": "",
+      "consentimento": false,
+      "status": "pendente",
+      "observacao": "",
+      "avaliada_por": null,
+      "conta": null,
+      "criado_em": "2026-11-30T10:00:00-03:00"
+    }
+  },
+  {
+    "model": "inscricoes.candidatura",
+    "pk": 203,
+    "fields": {
+      "protocolo": "H3N6B5VC",
+      "nome": "Nathália Ribeiro",
+      "idade": 14,
+      "escola": "Escola Municipal Juscelino Kubitschek",
+      "cidade": "Itabirito",
+      "carta": "Vi as meninas da Código X na minha escola e quero participar também.",
+      "link_video": "",
+      "nome_responsavel": "Joana Ribeiro",
+      "contato_responsavel": "(31) 97777-2222",
+      "consentimento": true,
+      "status": "recusada",
+      "observacao": "Turma da cidade fechada neste semestre; avisar na próxima.",
+      "avaliada_por": 101,
+      "conta": null,
+      "criado_em": "2026-12-01T10:00:00-03:00"
+    }
+  },
+  {
+    "model": "construtor.telaaluna",
+    "pk": 201,
+    "fields": {
+      "aluna": 102,
+      "desafio": 14,
+      "componentes": {
+        "componentes": [
+          {
+            "id": "c1",
+            "tipo": "rotulo",
+            "props": {
+              "texto": "Alice",
+              "cor_texto": "#0B7376",
+              "tamanho": "grande"
+            }
+          }
+        ]
+      },
+      "atualizado_em": "2026-12-04T14:00:00-03:00"
+    }
+  },
+  {
+    "model": "construtor.telaaluna",
+    "pk": 202,
+    "fields": {
+      "aluna": 102,
+      "desafio": 15,
+      "componentes": {
+        "componentes": [
+          {
+            "id": "c1",
+            "tipo": "rotulo",
+            "props": {
+              "texto": "Meu primeiro app",
+              "cor_texto": "#1E1E24",
+              "tamanho": "medio"
+            }
+          },
+          {
+            "id": "c2",
+            "tipo": "botao",
+            "props": {
+              "texto": "Clique aqui",
+              "cor_fundo": "#0B7376",
+              "cor_texto": "#FFFFFF",
+              "tamanho": "medio"
+            }
+          }
+        ]
+      },
+      "atualizado_em": "2026-12-03T14:00:00-03:00"
+    }
+  }
+]

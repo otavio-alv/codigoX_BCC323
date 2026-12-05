@@ -58,6 +58,10 @@ class Candidatura(models.Model):
         verbose_name = "candidatura"
         verbose_name_plural = "candidaturas"
         ordering = ["-criado_em"]
+        indexes = [
+            # lista da mentora filtrada por status
+            models.Index(fields=["status", "-criado_em"], name="candidatura_status_data_idx"),
+        ]
 
     def __str__(self):
         return f"{self.nome} ({self.protocolo})"

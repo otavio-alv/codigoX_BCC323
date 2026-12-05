@@ -73,6 +73,10 @@ class Progresso(models.Model):
         verbose_name = "progresso"
         verbose_name_plural = "progressos"
         ordering = ["-concluido_em"]
+        indexes = [
+            # painel da mentora: ultimo avanco de cada aluna
+            models.Index(fields=["aluna", "-concluido_em"], name="progresso_aluna_data_idx"),
+        ]
         constraints = [
             models.UniqueConstraint(fields=["aluna", "desafio"], name="progresso_desafio_unico"),
             models.UniqueConstraint(fields=["aluna", "simulador"], name="progresso_simulador_unico"),
@@ -115,6 +119,10 @@ class Pontuacao(models.Model):
         verbose_name = "pontuação"
         verbose_name_plural = "pontuações"
         ordering = ["-criado_em", "-id"]
+        indexes = [
+            # historico do perfil e soma dos pontos de cada aluna
+            models.Index(fields=["aluna", "-criado_em"], name="pontuacao_aluna_data_idx"),
+        ]
 
     def __str__(self):
         return f"{self.valor:+d} para {self.aluna}: {self.motivo}"

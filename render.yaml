@@ -14,6 +14,8 @@ services:
     # "bash build.sh" funciona mesmo quando o arquivo foi commitado no windows sem permissao de execucao
     buildCommand: bash build.sh
     startCommand: gunicorn config.wsgi:application
+    # o render so troca para a versao nova quando esta pagina responde
+    healthCheckPath: /login/
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.8

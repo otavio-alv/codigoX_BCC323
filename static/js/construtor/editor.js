@@ -248,7 +248,7 @@
     if (comp.tipo === "rotulo") {
       var texto = el("p", tamanho, p.texto || "Rótulo vazio");
       texto.style.color = p.cor_texto || "#1E1E24";
-      if (!p.texto) texto.classList.add("italic", "text-gray-400");
+      if (!p.texto) texto.classList.add("italic", "text-gray-600");
       return texto;
     }
     if (comp.tipo === "botao") {
@@ -347,7 +347,7 @@
     noTela.innerHTML = "";
     if (tela.componentes.length === 0) {
       noTela.appendChild(
-        el("p", "m-auto text-center text-gray-500", "Arraste componentes para cá ou use o botão Adicionar.")
+        el("p", "m-auto text-center text-gray-700", "Arraste componentes para cá ou use o botão Adicionar.")
       );
     }
     tela.componentes.forEach(function (comp) {
@@ -489,7 +489,9 @@
       });
       caixa.appendChild(lista);
     }
+    caixa.tabIndex = -1;
     noResultado.appendChild(caixa);
+    caixa.focus();
   });
 
   // soltar no fundo da tela coloca no fim

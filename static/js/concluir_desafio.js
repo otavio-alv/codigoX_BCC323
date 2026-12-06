@@ -14,7 +14,9 @@
     var caixa = document.createElement("div");
     caixa.className = "rounded-cartilha border-3 border-codigo-texto px-4 py-3 font-medium " + classe;
     caixa.innerHTML = html;
+    caixa.tabIndex = -1;
     resultado.appendChild(caixa);
+    caixa.focus();
   }
 
   function texto(valor) {

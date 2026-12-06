@@ -45,8 +45,12 @@
 
     <section aria-labelledby="titulo-tela" class="flex flex-col items-center gap-4">
       <h2 id="titulo-tela" class="sr-only">Tela do celular</h2>
+      <p id="dica-teclado" class="max-w-sm text-center text-sm text-gray-700">
+        Pelo teclado: <kbd class="font-semibold">Tab</kbd> chega nos componentes, <kbd class="font-semibold">Enter</kbd> seleciona,
+        <kbd class="font-semibold">Delete</kbd> remove e <kbd class="font-semibold">Alt + setas</kbd> mudam de lugar.
+      </p>
       <div class="celular">
-        <div id="tela" class="celular-tela" role="list" aria-label="Componentes da tela do celular"></div>
+        <div id="tela" class="celular-tela" role="list" aria-label="Componentes da tela do celular" aria-describedby="dica-teclado"></div>
       </div>
       <p id="estado-salvo" class="text-sm font-semibold" aria-live="polite"></p>
     </section>

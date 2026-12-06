@@ -58,7 +58,7 @@
                 <td class="py-3 pr-3">
                   {% if aluna.ultimo_avanco %}{{ aluna.ultimo_avanco|date:"d/m/Y" }}{% else %}Ainda não começou{% endif %}
                   {% if aluna.parada %}
-                    <span class="selo mt-1 bg-codigo-coral text-white">
+                    <span class="selo mt-1 bg-codigo-coral-escuro text-white">
                       {% include "components/icone.html" with nome="alerta" classe="h-4 w-4" %}
                       Parada há {{ aluna.dias_parada }} dias
                     </span>

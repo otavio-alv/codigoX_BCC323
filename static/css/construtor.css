@@ -39,6 +39,14 @@
   gap: 12px;
 }
 
+/* abaixo de 1024 px as propriedades vao para baixo; a tela do aparelho
+   nao pode ocupar a janela inteira, senao ninguem acha as propriedades */
+@media (max-width: 1023px) {
+  .celular-tela {
+    height: min(640px, 65vh);
+  }
+}
+
 .comp {
   position: relative;
   border: 2px dashed transparent;

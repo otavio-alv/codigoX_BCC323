@@ -31,7 +31,7 @@
       </div>
     {% endif %}
 
-    <ol class="grid gap-3 md:grid-cols-2">
+    <ol class="grid gap-3 md:grid-cols-2 2xl:grid-cols-3">
       {% for item in pre_trilha %}
         {% include "trilha/_item_desafio.html" %}
       {% empty %}
@@ -54,7 +54,7 @@
     {% endif %}
 
     {% if trilha %}
-      <ol class="grid gap-3 md:grid-cols-2">
+      <ol class="grid gap-3 md:grid-cols-2 2xl:grid-cols-3">
         {% for item in trilha %}
           {% include "trilha/_item_desafio.html" %}
         {% endfor %}

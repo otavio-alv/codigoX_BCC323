@@ -31,7 +31,39 @@
     <p class="text-sm text-gray-700">"Parada" quer dizer que a aluna não concluiu nada nos últimos 7 dias.</p>
 
     {% if alunas %}
-      <div class="overflow-x-auto">
+      {# no celular cada aluna vira um cartao; a tabela aparece a partir de 768 px #}
+      <ul class="space-y-3 md:hidden">
+        {% for aluna in alunas %}
+          <li class="rounded-cartilha border-2 border-codigo-texto p-4 {% if aluna.parada %}bg-codigo-amarelo-claro{% else %}bg-white{% endif %}">
+            <p class="font-semibold">{{ aluna.get_full_name|default:aluna.email }}</p>
+            <p class="break-all text-sm text-gray-700">{{ aluna.email }}</p>
+            <dl class="mt-3 grid grid-cols-2 gap-2 text-sm">
+              <div><dt class="font-semibold">Desafios</dt><dd>{{ aluna.desafios_feitos }} de {{ total_desafios }}</dd></div>
+              <div><dt class="font-semibold">Pontos</dt><dd>{{ aluna.pontos }}</dd></div>
+              <div class="col-span-2">
+                <dt class="font-semibold">Último avanço</dt>
+                <dd>{% if aluna.ultimo_avanco %}{{ aluna.ultimo_avanco|date:"d/m/Y" }}{% else %}Ainda não começou{% endif %}</dd>
+              </div>
+            </dl>
+            {% if aluna.parada %}
+              <span class="selo mt-2 bg-codigo-coral-escuro text-white">
+                {% include "components/icone.html" with nome="alerta" classe="h-4 w-4" %}
+                Parada há {{ aluna.dias_parada }} dias
+              </span>
+            {% endif %}
+            <form method="post" action="{% url 'contas:redefinir_senha' aluna.pk %}" class="mt-3">
+              {% csrf_token %}
+              <input type="hidden" name="proxima" value="{{ request.path }}">
+              <button type="submit" class="btn btn-secundario w-full px-3 py-1.5 text-sm" aria-label="Gerar nova senha para {{ aluna.get_full_name|default:aluna.email }}">
+                {% include "components/icone.html" with nome="chave" classe="h-4 w-4" %}
+                Nova senha
+              </button>
+            </form>
+          </li>
+        {% endfor %}
+      </ul>
+
+      <div class="relative hidden overflow-x-auto md:block">
         <table class="w-full min-w-[640px] border-collapse text-left">
           <caption class="sr-only">Progresso das alunas da turma {{ turma.nome }}</caption>
           <thead>

@@ -29,12 +29,28 @@
   :focus-visible {
     @apply outline outline-[3px] outline-offset-2 outline-codigo-texto;
   }
+
+  /* o main recebe foco pelo link "pular para o conteudo", sem contorno */
+  main:focus {
+    @apply outline-none;
+  }
+
+  /* quem pede menos movimento no sistema nao ve animacoes */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
 
 /* componentes visuais reutilizaveis */
 @layer components {
   .pagina {
-    @apply mx-auto w-full max-w-5xl px-4 py-8 sm:px-6;
+    @apply mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 2xl:max-w-6xl;
   }
 
   .btn {
@@ -46,11 +62,11 @@
   }
 
   .btn-primario {
-    @apply bg-codigo-agua-escuro text-white;
+    @apply bg-codigo-agua-escuro text-white focus-visible:ring-4 focus-visible:ring-codigo-amarelo;
   }
 
   .btn-destaque {
-    @apply bg-codigo-coral-escuro text-white;
+    @apply bg-codigo-coral-escuro text-white focus-visible:ring-4 focus-visible:ring-codigo-amarelo;
   }
 
   .btn-secundario {

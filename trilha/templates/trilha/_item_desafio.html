@@ -15,7 +15,7 @@ parametros: item (dicionario com desafio e estado: feito, atual ou bloqueado).
        class="flex min-h-[64px] items-center gap-3 rounded-cartilha border-3 border-codigo-texto px-4 py-3 shadow-solida-sm transition-transform hover:-translate-y-0.5
        {% if item.estado == 'atual' %}bg-codigo-amarelo{% else %}bg-white{% endif %}">
       <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-codigo-texto font-titulo text-lg font-extrabold
-        {% if item.estado == 'feito' %}bg-codigo-coral text-white{% else %}bg-white{% endif %}">{{ d.ordem }}</span>
+        {% if item.estado == 'feito' %}bg-codigo-coral-escuro text-white{% else %}bg-white{% endif %}">{{ d.ordem }}</span>
       <span class="flex-1 font-semibold">{{ d.titulo }}</span>
       {% if item.estado == "feito" %}
         {% include "components/icone.html" with nome="check" classe="h-6 w-6" %}

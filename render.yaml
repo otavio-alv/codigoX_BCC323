@@ -1,0 +1,33 @@
+# blueprint do render: um servico web django e um banco postgresql 16.
+databases:
+  - name: codigox-db
+    databaseName: codigox
+    user: codigox
+    plan: free
+    postgresMajorVersion: "16"
+
+services:
+  - type: web
+    name: codigox
+    runtime: python
+    plan: free
+    # "bash build.sh" funciona mesmo quando o arquivo foi commitado no windows sem permissao de execucao
+    buildCommand: bash build.sh
+    startCommand: gunicorn config.wsgi:application
+    # o render so troca para a versao nova quando esta pagina responde
+    healthCheckPath: /login/
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: DATABASE_URL
+        fromDatabase:
+          name: codigox-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: ".onrender.com"
+      - key: WEB_CONCURRENCY
+        value: "2"

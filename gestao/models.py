@@ -1,6 +1,8 @@
 from django.conf import settings
 from django.db import models
 
+from .managers import TurmaQuerySet, TurmaUsuariaQuerySet
+
 
 class Turma(models.Model):
     class Etapa(models.TextChoices):
@@ -15,6 +17,8 @@ class Turma(models.Model):
     membros = models.ManyToManyField(
         settings.AUTH_USER_MODEL, through="TurmaUsuaria", related_name="turmas", blank=True
     )
+
+    objects = TurmaQuerySet.as_manager()
 
     class Meta:
         verbose_name = "turma"
@@ -35,6 +39,8 @@ class TurmaUsuaria(models.Model):
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="vinculos"
     )
     papel = models.CharField("papel", max_length=10, choices=Papel.choices, default=Papel.ALUNA)
+
+    objects = TurmaUsuariaQuerySet.as_manager()
 
     class Meta:
         verbose_name = "vínculo com turma"
